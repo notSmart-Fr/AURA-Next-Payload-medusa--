@@ -157,8 +157,9 @@ export default function SupportWidget() {
 
                     {!isUser && searchCatalogResult?.state === "result" && (
                       <div className="space-y-2 max-w-[85%]">
-                        {Array.isArray(searchCatalogResult.result) &&
-                          searchCatalogResult.result.map((product: any) => (
+                        {searchCatalogResult.result &&
+                          Array.isArray(searchCatalogResult.result.results) &&
+                          searchCatalogResult.result.results.map((product: any) => (
                             <a
                               key={product.product_id}
                               href={`/${countryCode}/products/${product.handle}`}
